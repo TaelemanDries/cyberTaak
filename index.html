@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberTaak - Phishing Simulatie</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="email-phase" class="panel active">
+        <h1>Inbox Challenge</h1>
+        <p>
+          Kies de e-mail die je vertrouwt. Er zit <strong>maar één juiste</strong> tussen...
+          of toch niet?
+        </p>
+
+        <div class="email-list">
+          <article class="email-card" data-mail="leverancier">
+            <h2>Factuur openstaand - Leverancier Delta</h2>
+            <p><strong>Van:</strong> accounting@delt4-supplies.com</p>
+            <p>
+              "Uw betaling is mislukt. Klik binnen 2 uur om boetes te vermijden."
+            </p>
+            <button class="email-btn">Open e-mail</button>
+          </article>
+
+          <article class="email-card" data-mail="it-helpdesk">
+            <h2>IT Helpdesk - Beveiligingscontrole</h2>
+            <p><strong>Van:</strong> helpdesk@bedrijf-it.com</p>
+            <p>
+              "Nieuwe security update. Bevestig je account om toegang te houden."
+            </p>
+            <button class="email-btn">Open e-mail</button>
+          </article>
+
+          <article class="email-card" data-mail="collega">
+            <h2>Bericht van collega Sarah</h2>
+            <p><strong>Van:</strong> sarah.vanloon@outlook-secure.team</p>
+            <p>
+              "Ik deel hier de aangepaste contracten. Login even via deze link."
+            </p>
+            <button class="email-btn">Open e-mail</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="password-phase" class="panel">
+        <div class="timer-bar">
+          <span>⚠️ Incident actief - tijd tot hack:</span>
+          <strong id="timer">27</strong>
+          <span>seconden</span>
+        </div>
+
+        <h1>Verander je wachtwoord</h1>
+        <p>
+          Je klikte op een phishinglink. Volg de stappen: <strong>Account</strong> →
+          <strong>Wachtwoord veranderen</strong> → 2x nieuw wachtwoord.
+        </p>
+
+        <ol class="steps">
+          <li>
+            <button id="step-account" class="step-btn">1) Account</button>
+          </li>
+          <li>
+            <button id="step-change" class="step-btn" disabled>
+              2) Wachtwoord veranderen
+            </button>
+          </li>
+        </ol>
+
+        <form id="password-form" class="password-form hidden">
+          <label>
+            Nieuw wachtwoord
+            <input id="pass1" type="password" minlength="8" required />
+          </label>
+          <label>
+            Herhaal wachtwoord
+            <input id="pass2" type="password" minlength="8" required />
+          </label>
+          <button id="save-password" type="submit">Opslaan</button>
+          <p id="form-feedback" aria-live="polite"></p>
+        </form>
+
+        <p class="hint">
+          Tip: door extra controles duurt de reset minstens 35 seconden.
+        </p>
+      </section>
+
+      <section id="breach-phase" class="panel">
+        <h1>💥 Te laat: de hacker is binnen</h1>
+        <p>
+          Omdat de reset niet op tijd lukte, is je bedrijf getroffen. Beheer nu de crisis.
+        </p>
+
+        <div class="stats">
+          <div class="stat-card">
+            <h2>💶 Bedrijfsgeld</h2>
+            <p id="money">€ 100.000</p>
+          </div>
+          <div class="stat-card">
+            <h2>🙂 Vertrouwen klanten</h2>
+            <p id="trust">100%</p>
+          </div>
+        </div>
+
+        <div class="choices">
+          <h2>Welke actie neem je?</h2>
+          <button class="choice-btn" data-money="-20000" data-trust="-30">
+            Verberg het incident en betaal stilletjes losgeld
+          </button>
+          <button class="choice-btn" data-money="-5000" data-trust="10">
+            Meld onmiddellijk aan klanten + activeer incident response team
+          </button>
+          <button class="choice-btn" data-money="-15000" data-trust="-20">
+            Geef een junior medewerker alle verantwoordelijkheid
+          </button>
+          <button class="choice-btn" data-money="-8000" data-trust="5">
+            Schakel extern forensisch cyberteam in
+          </button>
+        </div>
+
+        <p id="outcome" class="outcome">Kies een actie om de gevolgen te zien.</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
