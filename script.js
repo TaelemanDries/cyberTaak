@@ -2,19 +2,22 @@ const emailPhase = document.getElementById('email-phase');
 const passwordPhase = document.getElementById('password-phase');
 const breachPhase = document.getElementById('breach-phase');
 const timerEl = document.getElementById('timer');
-const stepAccount = document.getElementById('step-account');
-const stepChange = document.getElementById('step-change');
 const passwordForm = document.getElementById('password-form');
 const feedback = document.getElementById('form-feedback');
 const moneyEl = document.getElementById('money');
 const trustEl = document.getElementById('trust');
 const outcomeEl = document.getElementById('outcome');
+const passwordChangeBtn = document.getElementById('password-change');
+const wrongModal = document.getElementById('wrong-modal');
+const previewPage = document.getElementById('preview-page');
+const closeModalBtn = document.getElementById('close-modal');
 
 let timer = 27;
 let intervalId;
 let roundStartedAt = 0;
 let money = 100000;
 let trust = 100;
+let accountVisited = false;
 
 function showPhase(phase) {
   [emailPhase, passwordPhase, breachPhase].forEach((p) => p.classList.remove('active'));
@@ -40,6 +43,15 @@ function showBreach() {
   showPhase(breachPhase);
 }
 
+function showWrongModal(pageName) {
+  previewPage.textContent = pageName;
+  wrongModal.classList.remove('hidden');
+}
+
+function hideWrongModal() {
+  wrongModal.classList.add('hidden');
+}
+
 function formatMoney(value) {
   return `€ ${value.toLocaleString('nl-BE')}`;
 }
@@ -50,22 +62,48 @@ document.querySelectorAll('.email-btn').forEach((btn) => {
   });
 });
 
-stepAccount.addEventListener('click', () => {
-  stepAccount.disabled = true;
-  stepAccount.textContent = '1) Account ✅';
+document.querySelectorAll('.portal-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const action = btn.dataset.action;
 
-  setTimeout(() => {
-    stepChange.disabled = false;
-  }, 8000);
+    if (action === 'account') {
+      accountVisited = true;
+      btn.textContent = 'Account ✅';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        passwordChangeBtn.disabled = false;
+      }, 5000);
+
+      return;
+    }
+
+    if (action === 'password') {
+      if (!accountVisited) {
+        showWrongModal('Toegang geweigerd');
+        return;
+      }
+
+      btn.textContent = 'Wachtwoord veranderen ✅';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        passwordForm.classList.remove('hidden');
+      }, 7000);
+
+      return;
+    }
+
+    showWrongModal(btn.dataset.preview || 'Onbekende pagina');
+  });
 });
 
-stepChange.addEventListener('click', () => {
-  stepChange.disabled = true;
-  stepChange.textContent = '2) Wachtwoord veranderen ✅';
+closeModalBtn.addEventListener('click', hideWrongModal);
 
-  setTimeout(() => {
-    passwordForm.classList.remove('hidden');
-  }, 7000);
+wrongModal.addEventListener('click', (event) => {
+  if (event.target.classList.contains('wrong-backdrop')) {
+    hideWrongModal();
+  }
 });
 
 passwordForm.addEventListener('submit', (event) => {

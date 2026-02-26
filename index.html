@@ -9,39 +9,54 @@
   <body>
     <main class="app">
       <section id="email-phase" class="panel active">
-        <h1>Inbox Challenge</h1>
-        <p>
-          Kies de e-mail die je vertrouwt. Er zit <strong>maar één juiste</strong> tussen...
-          of toch niet?
-        </p>
+        <header class="fake-topbar">
+          <h1>BedrijfSuite 365</h1>
+          <div class="top-actions">
+            <button class="top-btn ghost" disabled>Dashboard</button>
+            <button class="top-btn ghost" disabled>Teams</button>
+            <button class="top-btn ghost" disabled>Facturatie</button>
+            <button class="top-btn ghost" disabled>Leveringen</button>
+          </div>
+        </header>
 
-        <div class="email-list">
-          <article class="email-card" data-mail="leverancier">
-            <h2>Factuur openstaand - Leverancier Delta</h2>
-            <p><strong>Van:</strong> accounting@delt4-supplies.com</p>
-            <p>
-              "Uw betaling is mislukt. Klik binnen 2 uur om boetes te vermijden."
-            </p>
-            <button class="email-btn">Open e-mail</button>
-          </article>
+        <div class="workspace">
+          <aside class="sidebar">
+            <h2>Mappen</h2>
+            <button class="side-btn current">📥 Inbox</button>
+            <button class="side-btn muted" disabled>⭐ Belangrijk</button>
+            <button class="side-btn muted" disabled>📤 Verzonden</button>
+            <button class="side-btn muted" disabled>🗑 Prullenbak</button>
+            <button class="side-btn muted" disabled>⚙️ Instellingen</button>
+          </aside>
 
-          <article class="email-card" data-mail="it-helpdesk">
-            <h2>IT Helpdesk - Beveiligingscontrole</h2>
-            <p><strong>Van:</strong> helpdesk@bedrijf-it.com</p>
-            <p>
-              "Nieuwe security update. Bevestig je account om toegang te houden."
+          <div class="content">
+            <p class="intro">
+              Je bent in je mailbox. Er zijn veel opties, maar nu moet je één e-mail openen.
             </p>
-            <button class="email-btn">Open e-mail</button>
-          </article>
 
-          <article class="email-card" data-mail="collega">
-            <h2>Bericht van collega Sarah</h2>
-            <p><strong>Van:</strong> sarah.vanloon@outlook-secure.team</p>
-            <p>
-              "Ik deel hier de aangepaste contracten. Login even via deze link."
-            </p>
-            <button class="email-btn">Open e-mail</button>
-          </article>
+            <div class="email-list">
+              <article class="email-card" data-mail="leverancier">
+                <h3>Factuur openstaand - Leverancier Delta</h3>
+                <p><strong>Van:</strong> accounting@delt4-supplies.com</p>
+                <p>"Uw betaling is mislukt. Klik binnen 2 uur om boetes te vermijden."</p>
+                <button class="email-btn">Open e-mail</button>
+              </article>
+
+              <article class="email-card" data-mail="it-helpdesk">
+                <h3>IT Helpdesk - Beveiligingscontrole</h3>
+                <p><strong>Van:</strong> helpdesk@bedrijf-it.com</p>
+                <p>"Nieuwe security update. Bevestig je account om toegang te houden."</p>
+                <button class="email-btn">Open e-mail</button>
+              </article>
+
+              <article class="email-card" data-mail="collega">
+                <h3>Bericht van collega Sarah</h3>
+                <p><strong>Van:</strong> sarah.vanloon@outlook-secure.team</p>
+                <p>"Ik deel hier de aangepaste contracten. Login even via deze link."</p>
+                <button class="email-btn">Open e-mail</button>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -54,20 +69,20 @@
 
         <h1>Verander je wachtwoord</h1>
         <p>
-          Je klikte op een phishinglink. Volg de stappen: <strong>Account</strong> →
-          <strong>Wachtwoord veranderen</strong> → 2x nieuw wachtwoord.
+          Navigeer zoals in een echte bedrijfsportal. Je moet naar <strong>Account</strong> en dan
+          <strong>Wachtwoord veranderen</strong>, tussen allemaal andere pagina's.
         </p>
 
-        <ol class="steps">
-          <li>
-            <button id="step-account" class="step-btn">1) Account</button>
-          </li>
-          <li>
-            <button id="step-change" class="step-btn" disabled>
-              2) Wachtwoord veranderen
-            </button>
-          </li>
-        </ol>
+        <nav class="portal-nav">
+          <button class="portal-btn" data-action="account">Account</button>
+          <button class="portal-btn wrong" data-preview="Leveringen">Leveringen</button>
+          <button class="portal-btn wrong" data-preview="Facturen">Facturen</button>
+          <button class="portal-btn wrong" data-preview="Projecten">Projecten</button>
+          <button class="portal-btn wrong" data-preview="CRM">CRM</button>
+          <button class="portal-btn" id="password-change" data-action="password" disabled>
+            Wachtwoord veranderen
+          </button>
+        </nav>
 
         <form id="password-form" class="password-form hidden">
           <label>
@@ -82,16 +97,12 @@
           <p id="form-feedback" aria-live="polite"></p>
         </form>
 
-        <p class="hint">
-          Tip: door extra controles duurt de reset minstens 35 seconden.
-        </p>
+        <p class="hint">Tip: extra controles maken dat resetten minstens 35 seconden duurt.</p>
       </section>
 
       <section id="breach-phase" class="panel">
         <h1>💥 Te laat: de hacker is binnen</h1>
-        <p>
-          Omdat de reset niet op tijd lukte, is je bedrijf getroffen. Beheer nu de crisis.
-        </p>
+        <p>Omdat de reset niet op tijd lukte, is je bedrijf getroffen. Beheer nu de crisis.</p>
 
         <div class="stats">
           <div class="stat-card">
@@ -123,6 +134,17 @@
         <p id="outcome" class="outcome">Kies een actie om de gevolgen te zien.</p>
       </section>
     </main>
+
+    <div id="wrong-modal" class="wrong-modal hidden" aria-live="polite">
+      <div class="wrong-backdrop"></div>
+      <div class="wrong-dialog">
+        <p class="preview-label">Voorbeeldpagina:</p>
+        <p id="preview-page" class="preview-page">Leveringen</p>
+        <h2>❌ Dit is fout, keer terug.</h2>
+        <p>Je verliest tijd. Ga terug en kies de juiste route: Account → Wachtwoord veranderen.</p>
+        <button id="close-modal">Terug</button>
+      </div>
+    </div>
 
     <script src="script.js"></script>
   </body>
